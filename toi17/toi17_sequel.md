@@ -15,6 +15,7 @@
 ## Final Solution
 เราสามารถสังเกตได้จาก subtask ว่าถ้าหาก $M$ มีค่ามากๆ จะเป็นประโยชน์กว่าที่เราจะทำการหาตรงๆ แทนที่จะทำ prefix sum เพราะการทำ prefix sum จะหาได้ด้วย time complexity $\mathcal{O}(N)$ เสมอวำหรับทุกค่า $M$ และสังเกตได้ว่าถ้าหาก $M$ มีค่าน้อยๆ การทำ prefix sum จะเป็นประโยชน์มากกว่าเพราะสามารถตอบคำถามได้ใน $\mathcal{O}(1)$ นั่นคือสำหรับแต่ละ $M$ จะได้ตารางเปรียบเทียบดังนี้
 | Algorithm | Time Complexity (Build) | Time Complexity (Query) | Space Complexity |
+|:---|:---|:---|---:|
 | Brute-force | - | $\mathcal{O}\left(\tfrac{N}{M}\right)$ | $\mathcal{O}(1)$ |
 | Prefix sums | $\mathcal{O}(N)$ | $\mathcal{O}(1)$ | $\mathcal{O}(n)$ |
 โดยการทำ prefix sum ตั้งแต่ $1,2,\dots,M$ จะใช้ time complexity $\mathcal{O}(MN)$ ดังนั้นเราจึงต้องแบ่งคิดด้วยช่วงของ $M$ ที่เหมาะสม เพื่อจะ balance $MN$ กับ $Q\cdot\tfrac{N}{M}$ ซึ่งค่าที่เหมาะสมที่สุดคือการเลือกแบ่งช่วง $M\leqslant \sqrt{n}$ เพื่อทำ prefix sum และแบ่งช่วง $M>\sqrt{n}$ เพื่อ brute force หาผลรวมตรงๆ
