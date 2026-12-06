@@ -1,5 +1,5 @@
 #include <bits/stdc++.h>
-#pragma GCC optimize("O3") // with a little bit cheat here
+#pragma GCC optimize("O3") // With a little bit cheat
 
 #define int long long int
 
@@ -12,10 +12,11 @@ struct Point {
         cin>>x>>y;
     }
 
-    double operator-(Point &other){
-        int dx=x-other.x;
-        int dy=y-other.y;
-        return sqrt(dx*dx+dy*dy);
+	// double is too slow
+    __int128 operator-(const Point &other) const {
+    	__int128 dx=(__int128)x-other.x;
+    	__int128 dy=(__int128)y-other.y;
+    	return dx*dx+dy*dy;
     }
 
     bool operator<(Point &other) {
@@ -51,11 +52,12 @@ pair<Point,Point> find_closest(int l, int r, vector<Point> &points, bool &works,
     pair<Point,Point> ans_right=find_closest(mid+1,r,points,works,rad,d);
     pair<Point,Point> ans=get(ans_left,ans_right);
 
-    double delta=ans.first-ans.second;
+    __int128 delta=ans.first-ans.second;
     Point midpoint=points[mid];
     vector<Point> strip;
     for(int i=l; i<=r; ++i){
-        if(abs(midpoint.x-points[i].x)<delta) {
+	__int128 dx=(__int128)midpoint.x-points[i].x;
+        if(dx*dx<delta) {
             strip.push_back(points[i]);
         }
     }
@@ -63,7 +65,8 @@ pair<Point,Point> find_closest(int l, int r, vector<Point> &points, bool &works,
         return a.y<b.y || (a.y==b.y && a.x<b.x);
     });
     pair<Point,Point> fp=get(ans, strip_solve(strip));
-    if((fp.first-fp.second)-2*rad<d){
+    __int128 lim=2*(__int128)rad+d;
+    if(lim>0 && fp.first-fp.second<lim*lim){
         works=false;
         return INF;
     }
