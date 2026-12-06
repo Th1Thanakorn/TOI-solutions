@@ -18,6 +18,7 @@
 |:---|:---|:---|---:|
 | Brute-force | - | $\mathcal{O}\left(\tfrac{N}{M}\right)$ | $\mathcal{O}(1)$ |
 | Prefix sums | $\mathcal{O}(N)$ | $\mathcal{O}(1)$ | $\mathcal{O}(n)$ |
+
 โดยการทำ prefix sum ตั้งแต่ $1,2,\dots,M$ จะใช้ time complexity $\mathcal{O}(MN)$ ดังนั้นเราจึงต้องแบ่งคิดด้วยช่วงของ $M$ ที่เหมาะสม เพื่อจะ balance $MN$ กับ $Q\cdot\tfrac{N}{M}$ ซึ่งค่าที่เหมาะสมที่สุดคือการเลือกแบ่งช่วง $M\leqslant \sqrt{n}$ เพื่อทำ prefix sum และแบ่งช่วง $M>\sqrt{n}$ เพื่อ brute force หาผลรวมตรงๆ
 สุดท้ายแล้วจะได้ time complexity ของวิธีการนี้เท่ากับ $\mathcal{O}(\max(N,Q)\sqrt{N})$ และ space complexity $\mathcal{O}(N\sqrt{N})$
 
