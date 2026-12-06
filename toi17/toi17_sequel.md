@@ -24,3 +24,5 @@
 
 # Remark
 วิธีการในการแบ่งช่วงคิดเช่นนี้เรียกว่า [square root decomposition](https://usaco.guide/plat/sqrt?lang=cpp) ในกรณีข้อนี้ใช้เพื่อลด bottleneck ระหว่างสอง idea คือการทำ prefix sum และการ brute force ปกติเพื่อหาผลรวมตรงๆ
+
+[Solution Code](https://github.com/Th1Thanakorn/TOI-solutions/blob/main/toi17/toi17_sequel.cpp)
