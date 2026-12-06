@@ -10,4 +10,15 @@
 สำหรับชุดทดสอบเหล่านี้ หากเราคำนวณด้วยวิธีการเช่นเดียวกันกับกรณีด้านบนเราจะใช้ time complexity $\mathcal{O}(Q\cdot N)$ ซึ่งอาจไม่สามารถผ่าน subtask นี้ได้ แต่เราสามารถใช้ความที่ $M$ มีค่าน้อยเพื่อนำมาใช้ประโยชน์แทน เพื่อความง่ายจะขอยกตัวอย่างต่อไปนี้
 - เมื่อ $M=1$ เราสังเกตว่าเราสามารถหาผลรวมของ $a_{L+1},a_{L+2},\dots,a_{R}$ ได้ภายใน $\mathcal{O}(1)$ ด้วยการใช้ prefix sum $\mathrm{sum}=\mathrm{pref}[R]-\mathrm{pref}[L-1]$
 - เมื่อ $1<M\leqslant 10$ เราสามารถหาผลรวมของ $a_{L+M},a_{L+2M},\dots,a_{L+kM}$ ได้เช่นเดียวกันใน $\mathcal{O}(1)$ ด้วยการใช้ prefix sum โดยเราอาจจะนิยาม prefix sum แตกต่างจากเคส $M=1$ ได้โดยการให้ $pref[M][i][j]$ เป็นผลรวม $a_{i+M}+a_{i+2M}+\cdots+a_{i+jM}$ เมื่อ $i=0,1,\dots,M-1$ เป็นตำแหน่งเริ่ม
-เราสังเกตว่าการนิยาม prefix sum ดังกล่าวจะมี space complexity $\mathcal{O}(10N)$ เพราะว่าแต่ละ $M=1,2,\dots,10$ จะต้องสร้างช่องรวมทั้งหมดประมาณ $N\cdot \tfrac{N}{M}$ ช่อง และเราก็สามารถคำนวณ prefix sum ได้ใน $\mathcal{O}(10N)$ เช่นกัน
+เราสังเกตว่าการนิยาม prefix sum ดังกล่าวจะมี space complexity $\mathcal{O}(10N)$ เพราะว่าแต่ละ $M=1,2,\dots,10$ จะต้องสร้างช่องรวมทั้งหมดประมาณ $M\cdot \tfrac{N}{M}$ ช่อง และเราก็สามารถคำนวณ prefix sum ได้ใน $\mathcal{O}(10N)$ เช่นกัน
+
+## Final Solution
+เราสามารถสังเกตได้จาก subtask ว่าถ้าหาก $M$ มีค่ามากๆ จะเป็นประโยชน์กว่าที่เราจะทำการหาตรงๆ แทนที่จะทำ prefix sum เพราะการทำ prefix sum จะหาได้ด้วย time complexity $\mathcal{O}(N)$ เสมอวำหรับทุกค่า $M$ และสังเกตได้ว่าถ้าหาก $M$ มีค่าน้อยๆ การทำ prefix sum จะเป็นประโยชน์มากกว่าเพราะสามารถตอบคำถามได้ใน $\mathcal{O}(1)$ นั่นคือสำหรับแต่ละ $M$ จะได้ตารางเปรียบเทียบดังนี้
+| Algorithm | Time Complexity (Build) | Time Complexity (Query) | Space Complexity |
+| Brute-force | - | $\mathcal{O}\left(\tfrac{N}{M}\right)$ | $\mathcal{O}(1)$ |
+| Prefix sums | $\mathcal{O}(N)$ | $\mathcal{O}(1)$ | $\mathcal{O}(n)$ |
+โดยการทำ prefix sum ตั้งแต่ $1,2,\dots,M$ จะใช้ time complexity $\mathcal{O}(MN)$ ดังนั้นเราจึงต้องแบ่งคิดด้วยช่วงของ $M$ ที่เหมาะสม เพื่อจะ balance $MN$ กับ $Q\cdot\tfrac{N}{M}$ ซึ่งค่าที่เหมาะสมที่สุดคือการเลือกแบ่งช่วง $M\leqslant \sqrt{n}$ เพื่อทำ prefix sum และแบ่งช่วง $M>\sqrt{n}$ เพื่อ brute force หาผลรวมตรงๆ
+สุดท้ายแล้วจะได้ time complexity ของวิธีการนี้เท่ากับ $\mathcal{O}(\max(N,Q)\sqrt{N})$ และ space complexity $\mathcal{O}(N\sqrt{N})$
+
+# Remark
+วิธีการในการแบ่งช่วงคิดเช่นนี้เรียกว่า [square root decomposition](https://usaco.guide/plat/sqrt?lang=cpp) ในกรณีข้อนี้ใช้เพื่อลด bottleneck ระหว่างสอง idea คือการทำ prefix sum และการ brute force ปกติเพื่อหาผลรวมตรงๆ
